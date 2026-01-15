@@ -18,7 +18,7 @@ const { title, subtitle, reviews, reviewsSeeMore } = Astro.props;
 
 <section
     id="reviews"
-    class="px-6 lg:px-40 py-24 bg-charcoal relative border-t border-brass/5 h-screen"
+    class="px-6 lg:px-40 py-24 bg-industrial-gray/80 relative border-t border-industrial-gray/50 min-h-screen flex items-center"
 >
     <div class="max-w-300 mx-auto">
         <div class="text-center mb-16">
@@ -28,7 +28,7 @@ const { title, subtitle, reviews, reviewsSeeMore } = Astro.props;
                 {subtitle}
             </h2>
             <h3
-                class="text-4xl md:text-6xl font-serif font-bold text-warm-cream italic"
+                class="text-4xl md:text-6xl font-serif font-bold text-charcoal italic"
                 set:html={title}
             />
         </div>
@@ -36,7 +36,7 @@ const { title, subtitle, reviews, reviewsSeeMore } = Astro.props;
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {
                 reviews.map((review) => (
-                    <div class="bg-industrial-gray/10 border border-brass/10 p-8 flex flex-col justify-between hover:border-brass/30 transition-all duration-500 group">
+                    <div class="bg-white border border-industrial-gray p-8 flex flex-col justify-between hover:border-brass/30 hover:shadow-xl transition-all duration-500 group">
                         <div>
                             <div class="flex gap-1 mb-6">
                                 {Array.from({ length: 5 }).map((_, i) => (
@@ -45,7 +45,7 @@ const { title, subtitle, reviews, reviewsSeeMore } = Astro.props;
                                             'material-symbols-outlined text-sm',
                                             i < review.rating
                                                 ? 'text-brass fill-current'
-                                                : 'text-brass/20',
+                                                : 'text-industrial-gray',
                                         ]}
                                     >
                                         star
@@ -53,21 +53,21 @@ const { title, subtitle, reviews, reviewsSeeMore } = Astro.props;
                                 ))}
                             </div>
 
-                            <p class="text-warm-cream/70 italic font-light leading-relaxed mb-8">
+                            <p class="text-charcoal/80 italic font-light leading-relaxed mb-8">
                                 "{review.comment}"
                             </p>
                         </div>
 
-                        <div class="flex items-center justify-between border-t border-brass/5 pt-6">
+                        <div class="flex items-center justify-between border-t border-industrial-gray/30 pt-6">
                             <div>
-                                <p class="text-warm-cream font-bold font-serif uppercase tracking-wider text-sm">
+                                <p class="text-charcoal font-bold font-serif uppercase tracking-wider text-sm">
                                     {review.name}
                                 </p>
-                                <p class="text-brass/40 text-[10px] uppercase font-black tracking-widest mt-1">
+                                <p class="text-brass/60 text-[10px] uppercase font-black tracking-widest mt-1">
                                     {review.date}
                                 </p>
                             </div>
-                            <span class="material-symbols-outlined text-brass/20 group-hover:text-brass transition-colors">
+                            <span class="material-symbols-outlined text-industrial-gray group-hover:text-brass transition-colors">
                                 format_quote
                             </span>
                         </div>
@@ -78,7 +78,7 @@ const { title, subtitle, reviews, reviewsSeeMore } = Astro.props;
 
         <div class="mt-16 text-center">
             <a
-                href="https://google.com/maps"
+                href="https://www.google.com/maps" 
                 target="_blank"
                 class="text-brass text-[10px] font-black uppercase tracking-[0.3em] border-b border-brass/30 pb-2 hover:border-brass transition-all"
             >

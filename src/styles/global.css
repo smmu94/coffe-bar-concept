@@ -14,15 +14,16 @@ html.no-smooth {
 }
 
 @theme {
+    /* Tipografía: Mantén Playfair Display para títulos, es perfecta para Olimpia */
     --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
-    --color-brass: #9b2226;
-    --color-brass-dark: #660708;
-    --color-amber-light: #bc6c47;
-    --color-wood-brown: #432818;
-    --color-charcoal: #fcf9f1;
-    --color-industrial-gray: #f2e9dc;
-    --color-warm-cream: #1a1a1a;
+    --color-brass: #1e3a5f;
+    --color-brass-dark: #102a43;
+    --color-amber-light: #d4af37; 
+    --color-wood-brown: #8d6e63; 
+    --color-charcoal: #1a1a1a;
+    --color-industrial-gray: #e5e7eb;
+    --color-warm-cream: #fdfcfb;
 }
 
 @layer base {

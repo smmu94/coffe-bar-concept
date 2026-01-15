@@ -17,21 +17,29 @@ const navItems = [
 ] as const;
 ---
 
+<link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap"
+    rel="stylesheet"
+/>
+
 <header
-    class="fixed top-0 left-0 w-full z-100 bg-charcoal/95 backdrop-blur-md border-b border-wood-brown/20"
+    class="fixed top-0 left-0 w-full z-100 bg-warm-cream/95 backdrop-blur-md border-b border-industrial-gray/50"
 >
     <div
-        class="flex items-center justify-between px-6 lg:px-40 py-4 max-w-480 mx-auto"
+        class="flex items-center justify-between px-6 lg:px-40 py-2 max-w-480 mx-auto"
     >
-        <a href={`/${lang}/#top`} class="flex items-center gap-3 text-brass">
-            <span class="material-symbols-outlined text-2xl md:text-3xl"
-                >local_bar</span
+        <a
+            href={`/${lang}/#top`}
+            class="group relative flex flex-col text-center text-brass-dark"
+        >
+            <span
+                style="font-family: 'Cormorant Garamond', serif;"
+                class="text-lg font-extrabold">Café</span
             >
-            <h2
-                class="text-lg md:text-xl font-bold font-serif text-warm-cream uppercase tracking-tighter text-nowrap"
+            <span
+                style="font-family: 'Cormorant Garamond', serif;"
+                class="text-2xl font-extrabold">Olimpia</span
             >
-                URBAN BREW
-            </h2>
         </a>
 
         <nav class="hidden lg:flex items-center gap-9">
@@ -39,50 +47,51 @@ const navItems = [
                 navItems.map((item) => (
                     <a
                         href={item.href}
-                        class="nav-link text-[10px] font-black uppercase tracking-[0.2em] text-warm-cream/50 hover:text-brass transition-all duration-300"
+                        class="nav-link text-[10px] font-black uppercase tracking-[0.2em] text-charcoal/60 hover:text-brass transition-all duration-300"
                     >
                         {t[item.key as keyof typeof t]}
                     </a>
                 ))
             }
 
-            <div class="relative group ml-4">
+            <div class="relative ml-4">
                 <button
                     id="lang-btn"
-                    class="flex min-w-20 items-center justify-between border border-brass/40 h-10 px-4 text-brass text-[10px] font-black uppercase"
+                    class="flex min-w-20 items-center justify-between border border-brass/30 h-10 px-4 text-brass text-[10px] font-black uppercase hover:bg-brass/5 transition-all"
                 >
                     <span>{lang.toUpperCase()}</span>
-                    <span class="material-symbols-outlined text-sm"
-                        >expand_more</span
+                    <span
+                        class="material-symbols-outlined text-sm transition-transform duration-300"
+                        id="lang-arrow">expand_more</span
                     >
                 </button>
                 <div
                     id="lang-dropdown"
-                    class="absolute right-0 top-full mt-1 w-full bg-charcoal border border-wood-brown/10 opacity-0 invisible translate-y-2 transition-all z-50"
+                    class="absolute right-0 top-full mt-1 w-full bg-warm-cream border border-industrial-gray opacity-0 invisible translate-y-2 transition-all z-50 shadow-lg"
                 >
-                    <a
-                        href="javascript:void(0)"
-                        onclick="changeLang('es')"
-                        class="block px-4 py-3 text-[10px] hover:bg-brass hover:text-charcoal text-warm-cream uppercase font-bold"
-                        >Español</a
-                    >
-                    <a
-                        href="javascript:void(0)"
-                        onclick="changeLang('gl')"
-                        class="block px-4 py-3 text-[10px] hover:bg-brass hover:text-charcoal text-warm-cream uppercase font-bold"
-                        >Galego</a
-                    >
-                    <a
-                        href="javascript:void(0)"
-                        onclick="changeLang('en')"
-                        class="block px-4 py-3 text-[10px] hover:bg-brass hover:text-charcoal text-warm-cream uppercase font-bold"
-                        >English</a
-                    >
+                    {
+                        ['es', 'gl', 'en'].map((l) => (
+                            <a
+                                href="javascript:void(0)"
+                                onclick={`changeLang('${l}')`}
+                                class="block px-4 py-3 text-[10px] hover:bg-brass hover:text-warm-cream text-charcoal uppercase font-bold"
+                            >
+                                {l === 'es'
+                                    ? 'Español'
+                                    : l === 'gl'
+                                      ? 'Galego'
+                                      : 'English'}
+                            </a>
+                        ))
+                    }
                 </div>
             </div>
         </nav>
 
-        <button id="menu-btn" class="lg:hidden flex flex-col gap-1.5 p-2">
+        <button
+            id="menu-btn"
+            class="lg:hidden flex flex-col gap-1.5 p-2 z-110"
+        >
             <div
                 class="w-5 h-0.5 bg-brass transition-all duration-300"
                 id="line1"
@@ -103,36 +112,30 @@ const navItems = [
 
     <div
         id="mobile-menu"
-        class="absolute top-full left-0 w-full bg-charcoal border-b border-wood-brown/10 opacity-0 invisible -translate-y-4 transition-all duration-300 lg:hidden shadow-2xl"
+        class="absolute top-full left-0 w-full bg-warm-cream border-b border-industrial-gray opacity-0 invisible -translate-y-4 transition-all duration-300 lg:hidden shadow-2xl z-100"
     >
         <nav class="flex flex-col p-8 gap-6">
             {
                 navItems.map((item) => (
                     <a
                         href={item.href}
-                        class="mobile-link text-sm font-bold uppercase tracking-widest text-warm-cream/80 border-b border-wood-brown/5 pb-2"
+                        class="mobile-link text-sm font-bold uppercase tracking-widest text-charcoal/80 border-b border-industrial-gray/30 pb-2"
                     >
                         {t[item.key as keyof typeof t]}
                     </a>
                 ))
             }
-
             <div class="flex gap-4 pt-4">
-                <button
-                    onclick="changeLang('es')"
-                    class={`text-[10px] font-black px-3 py-2 border ${lang === 'es' ? 'border-brass text-brass' : 'border-brass/20 text-warm-cream/40'}`}
-                    >ES</button
-                >
-                <button
-                    onclick="changeLang('gl')"
-                    class={`text-[10px] font-black px-3 py-2 border ${lang === 'gl' ? 'border-brass text-brass' : 'border-brass/20 text-warm-cream/40'}`}
-                    >GL</button
-                >
-                <button
-                    onclick="changeLang('en')"
-                    class={`text-[10px] font-black px-3 py-2 border ${lang === 'en' ? 'border-brass text-brass' : 'border-brass/20 text-warm-cream/40'}`}
-                    >EN</button
-                >
+                {
+                    ['es', 'gl', 'en'].map((l) => (
+                        <button
+                            onclick={`changeLang('${l}')`}
+                            class={`text-[10px] font-black px-3 py-2 border ${lang === l ? 'border-brass text-brass' : 'border-industrial-gray text-charcoal/40'}`}
+                        >
+                            {l.toUpperCase()}
+                        </button>
+                    ))
+                }
             </div>
         </nav>
     </div>
@@ -143,23 +146,31 @@ const navItems = [
     const mobileMenu = document.getElementById('mobile-menu');
     const langBtn = document.getElementById('lang-btn');
     const langDropdown = document.getElementById('lang-dropdown');
+    const langArrow = document.getElementById('lang-arrow');
     const lines = [
         document.getElementById('line1'),
         document.getElementById('line2'),
         document.getElementById('line3'),
     ];
 
-    function changeLang(newLang) {
+    // Función global para cambio de idioma (igual a la plantilla)
+    window.changeLang = function (newLang) {
         const currentHash = window.location.hash;
         document.documentElement.classList.add('no-smooth');
         sessionStorage.setItem('langChanging', 'true');
         window.location.href = `/${newLang}/${currentHash}`;
-    }
+    };
+
+    // Toggle Menú Móvil
     menuBtn?.addEventListener('click', () => {
+        const isHidden = mobileMenu?.classList.contains('invisible');
+
         mobileMenu?.classList.toggle('opacity-0');
         mobileMenu?.classList.toggle('invisible');
         mobileMenu?.classList.toggle('-translate-y-4');
         mobileMenu?.classList.toggle('translate-y-0');
+
+        // Animación líneas hamburguesa
         lines[0]?.classList.toggle('rotate-45');
         lines[0]?.classList.toggle('translate-y-2');
         lines[1]?.classList.toggle('opacity-0');
@@ -167,17 +178,22 @@ const navItems = [
         lines[2]?.classList.toggle('-translate-y-2');
     });
 
+    // Toggle Dropdown Idiomas
     langBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
         langDropdown?.classList.toggle('opacity-0');
         langDropdown?.classList.toggle('invisible');
         langDropdown?.classList.toggle('translate-y-2');
+        langArrow?.classList.toggle('rotate-180');
     });
 
+    // Cerrar dropdown al hacer click fuera
     window.addEventListener('click', () => {
         langDropdown?.classList.add('opacity-0', 'invisible', 'translate-y-2');
+        langArrow?.classList.remove('rotate-180');
     });
 
+    // Cerrar menú al clickar un link
     document.querySelectorAll('.mobile-link').forEach((link) => {
         link.addEventListener('click', () => {
             mobileMenu?.classList.add(
@@ -185,21 +201,22 @@ const navItems = [
                 'invisible',
                 '-translate-y-4'
             );
+            lines[0]?.classList.remove('rotate-45', 'translate-y-2');
+            lines[1]?.classList.remove('opacity-0');
+            lines[2]?.classList.remove('-rotate-45', '-translate-y-2');
         });
     });
 </script>
 
 <style>
+    /* Clases de utilidad para la animación de la hamburguesa */
     .rotate-45 {
-        transform: rotate(45deg) scaleX(1.1);
+        transform: rotate(45deg) translateY(8px) scaleX(1.1);
     }
     .-rotate-45 {
-        transform: rotate(-45deg) scaleX(1.1);
+        transform: rotate(-45deg) translateY(-8px) scaleX(1.1);
     }
     .translate-y-2 {
-        transform: translateY(8px);
-    }
-    .-translate-y-2 {
-        transform: translateY(-8px);
+        /* Controlado por la clase superior */
     }
 </style>

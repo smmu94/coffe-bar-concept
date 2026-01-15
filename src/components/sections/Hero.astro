@@ -6,21 +6,20 @@ interface Props {
 }
 
 const { title, desc, btnText } = Astro.props;
-const currentYear = new Date().getFullYear();
 ---
 
 <section
     id="top"
-    class="relative pt-20 min-h-screen flex items-center justify-center overflow-hidden bg-charcoal"
+    class="relative pt-20 min-h-screen flex items-center justify-center overflow-hidden bg-warm-cream"
 >
     <div class="absolute inset-0 z-0">
         <img
-            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop"
-            alt="Urban Brew Interior"
-            class="w-full h-full object-cover opacity-70"
+            src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSyjpAR0khKO_G3lB647KYQEV3vPN4O6FcCghgMc4j_1-l7c2_hJFlyzYxLHb-R5O8C1ttS8axJfajKfYU31GtwXlH14w6V1KTb_LjzGOKHNacWNd15-aT00mpYsX7qeLIrqvKc=s680-w680-h510-rw" 
+            alt="Café Olimpia Interior"
+            class="w-full h-full object-cover opacity-80"
         />
         <div
-            class="absolute inset-0 bg-linear-to-b from-charcoal/40 via-charcoal/40 to-warm-cream/50"
+            class="absolute inset-0 bg-linear-to-b from-warm-cream/30 via-warm-cream/40 to-warm-cream"
         >
         </div>
     </div>
@@ -29,17 +28,17 @@ const currentYear = new Date().getFullYear();
         <span
             class="text-brass font-black text-xs uppercase tracking-[0.6em] mb-6 block animate-fade-in opacity-0"
         >
-            Est. {currentYear} • Urban Brew & Bar
+            Est. 2020 • Café Olimpia
         </span>
 
         <h1
-            class="text-5xl md:text-8xl font-serif font-bold text-warm-cream leading-[1.1] tracking-tight mb-8 animate-fade-in-up opacity-0"
+            class="text-5xl md:text-8xl font-serif font-bold text-charcoal leading-[1.1] tracking-tight mb-8 animate-fade-in-up opacity-0"
             style="animation-delay: 0.3s"
             set:html={title}
         />
 
         <p
-            class="text-warm-cream/70 font-medium text-base md:text-xl max-w-2xl mx-auto tracking-wide mb-12 animate-fade-in-up opacity-0"
+            class="text-charcoal/80 font-medium text-base md:text-xl max-w-2xl mx-auto tracking-wide mb-12 animate-fade-in-up opacity-0"
             style="animation-delay: 0.6s"
         >
             {desc}
@@ -48,15 +47,15 @@ const currentYear = new Date().getFullYear();
         <div class="animate-fade-in-up opacity-0" style="animation-delay: 0.9s">
             <a
                 href="#menu"
-                class="group relative inline-block px-12 py-5 bg-warm-cream overflow-hidden transition-all duration-500"
+                class="group relative inline-block px-12 py-5 bg-brass overflow-hidden transition-all duration-500 rounded-sm shadow-xl shadow-brass/10"
             >
                 <div
-                    class="absolute inset-0 bg-brass -translate-x-full group-hover:translate-x-0 transition-transform duration-500"
+                    class="absolute inset-0 bg-brass-dark -translate-x-full group-hover:translate-x-0 transition-transform duration-500"
                 >
                 </div>
 
                 <span
-                    class="relative z-10 text-charcoal text-[10px] font-black uppercase tracking-[0.3em]"
+                    class="relative z-10 text-warm-cream text-[10px] font-black uppercase tracking-[0.3em]"
                 >
                     {btnText}
                 </span>
@@ -65,14 +64,16 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <div
-        class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-40"
+        class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-30"
     >
-        <div class="w-px h-16 bg-linear-to-b from-warm-cream to-transparent">
+        /* Línea indicadora en azul suave */
+        <div class="w-px h-16 bg-linear-to-b from-brass to-transparent">
         </div>
     </div>
 </section>
 
 <style>
+    /* Mantenemos tus animaciones que son muy pro */
     @keyframes fade-in-up {
         from {
             opacity: 0;
