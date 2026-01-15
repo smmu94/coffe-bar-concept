@@ -23,15 +23,32 @@ const navItems = [
     <div
         class="flex items-center justify-between px-6 lg:px-40 py-4 max-w-480 mx-auto"
     >
-        <a href={`/${lang}/#top`} class="flex items-center gap-3 text-brass">
-            <span class="material-symbols-outlined text-2xl md:text-3xl"
-                >local_bar</span
-            >
-            <h2
-                class="text-lg md:text-xl font-bold font-serif text-warm-cream uppercase tracking-tighter text-nowrap"
-            >
-                URBAN BREW
-            </h2>
+        <a
+            href={`/${lang}/#top`}
+            class="flex items-center gap-3 outline-none border-none"
+        >
+            <svg width="0" height="0" style="position: absolute;">
+                <filter id="outline">
+                    <feMorphology
+                        in="SourceAlpha"
+                        result="expanded"
+                        operator="dilate"
+                        radius="1"></feMorphology>
+                    <feFlood flood-color="black" result="black"></feFlood>
+                    <feComposite in="black" in2="expanded" operator="in"
+                    ></feComposite>
+                    <feComposite in="SourceGraphic"></feComposite>
+                </filter>
+            </svg>
+
+            <img
+                src="/logo.png"
+                alt="Logo"
+                class="w-26 block border-0"
+                style="filter: 
+            brightness(0) saturate(100%) invert(16%) sepia(55%) saturate(4681%) hue-rotate(348deg) brightness(90%) contrast(95%)
+            url(#outline);"
+            />
         </a>
 
         <nav class="hidden lg:flex items-center gap-9">

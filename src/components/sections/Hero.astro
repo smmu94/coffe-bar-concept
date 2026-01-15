@@ -6,40 +6,39 @@ interface Props {
 }
 
 const { title, desc, btnText } = Astro.props;
-const currentYear = new Date().getFullYear();
+const currentYear = new Date().getFullYear(); 
 ---
 
 <section
     id="top"
-    class="relative pt-20 min-h-screen flex items-center justify-center overflow-hidden bg-charcoal"
+    class="relative min-h-screen flex items-center justify-center overflow-hidden bg-warm-cream"
 >
     <div class="absolute inset-0 z-0">
         <img
-            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop"
-            alt="Urban Brew Interior"
-            class="w-full h-full object-cover opacity-70"
+            src="https://lh3.googleusercontent.com/p/AF1QipNVKa7gYcBAmNAu9sgO1n0StQmqp8pA6J3cp65W=s680-w680-h510-rw"
+            alt="Denver Interior"
+            class="w-full h-full object-cover scale-105 animate-slow-zoom opacity-40"
         />
         <div
-            class="absolute inset-0 bg-linear-to-b from-charcoal/40 via-charcoal/40 to-warm-cream/50"
-        >
-        </div>
+            class="absolute inset-0 bg-radial-gradient from-warm-cream/40 via-warm-cream/80 to-warm-cream"
+        ></div>
     </div>
 
-    <div class="relative z-10 text-center px-6 max-w-5xl">
+    <div class="relative z-10 text-center px-6 max-w-5xl pt-20">
         <span
-            class="text-brass font-black text-xs uppercase tracking-[0.6em] mb-6 block animate-fade-in opacity-0"
+            class="text-charcoal font-bold text-xs md:text-sm uppercase tracking-[0.5em] mb-8 block animate-fade-in opacity-0"
         >
-            Est. {currentYear} • Urban Brew & Bar
+            Est. {currentYear} • Denver Coruña
         </span>
 
         <h1
-            class="text-5xl md:text-8xl font-serif font-bold text-warm-cream leading-[1.1] tracking-tight mb-8 animate-fade-in-up opacity-0"
+            class="text-6xl md:text-8xl font-serif font-bold text-charcoal leading-none tracking-tighter mb-8 animate-fade-in-up opacity-0"
             style="animation-delay: 0.3s"
             set:html={title}
         />
 
         <p
-            class="text-warm-cream/70 font-medium text-base md:text-xl max-w-2xl mx-auto tracking-wide mb-12 animate-fade-in-up opacity-0"
+            class="text-charcoal font-medium text-lg md:text-xl max-w-2xl mx-auto tracking-tight mb-12 animate-fade-in-up opacity-0"
             style="animation-delay: 0.6s"
         >
             {desc}
@@ -48,15 +47,14 @@ const currentYear = new Date().getFullYear();
         <div class="animate-fade-in-up opacity-0" style="animation-delay: 0.9s">
             <a
                 href="#menu"
-                class="group relative inline-block px-12 py-5 bg-warm-cream overflow-hidden transition-all duration-500"
+                class="group relative inline-flex items-center justify-center px-10 py-5 bg-charcoal overflow-hidden transition-transform duration-300 hover:scale-105 active:scale-95 shadow-xl"
             >
                 <div
-                    class="absolute inset-0 bg-brass -translate-x-full group-hover:translate-x-0 transition-transform duration-500"
-                >
-                </div>
+                    class="absolute inset-0 bg-brass -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"
+                ></div>
 
                 <span
-                    class="relative z-10 text-charcoal text-[10px] font-black uppercase tracking-[0.3em]"
+                    class="relative z-10 text-warm-cream group-hover:text-charcoal text-xs font-black uppercase tracking-[0.2em] transition-colors duration-300"
                 >
                     {btnText}
                 </span>
@@ -65,10 +63,10 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <div
-        class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-40"
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-30 animate-bounce-slow"
     >
-        <div class="w-px h-16 bg-linear-to-b from-warm-cream to-transparent">
-        </div>
+        <span class="text-charcoal text-[10px] uppercase tracking-[0.3em] rotate-90 mb-8">Scroll</span>
+        <div class="w-[1px] h-12 bg-charcoal"></div>
     </div>
 </section>
 
@@ -76,7 +74,7 @@ const currentYear = new Date().getFullYear();
     @keyframes fade-in-up {
         from {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(30px);
         }
         to {
             opacity: 1;
@@ -84,11 +82,29 @@ const currentYear = new Date().getFullYear();
         }
     }
 
+    @keyframes slow-zoom {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
+    }
+
     .animate-fade-in-up {
-        animation: fade-in-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        animation: fade-in-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .animate-fade-in {
-        animation: fade-in-up 0.8s ease-out forwards;
+        animation: fade-in-up 1s ease-out forwards;
+    }
+
+    .animate-slow-zoom {
+        animation: slow-zoom 20s linear infinite alternate;
+    }
+
+    .animate-bounce-slow {
+        animation: bounce 3s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translate(-50%, 0); }
+        50% { transform: translate(-50%, 10px); }
     }
 </style>

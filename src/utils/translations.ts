@@ -6,110 +6,96 @@ export const languages = {
         reviews: 'Reseñas',
         contact: 'Contacto',
         heroTitle:
-            "Mañanas <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Refinadas</span>,<br/> Noches <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Sin Límites</span>.",
+            "Sabor que <span class='text-brass italic [-webkit-text-stroke:1px_black]'>conecta</span>.<br/> Esencia <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Denver</span>.",
         heroDesc:
-            'Café de especialidad, cervezas artesanas y un ambiente industrial único en el corazón de la ciudad.',
+            'Auténtica esencia venezolana con el mejor producto gallego. Arepas, empanadas y café con alma en el corazón de Coruña.',
         heroBtn: 'Explorar Menú',
-        menuTitle: 'La Carta Urbana',
-        menuSubtitle: 'Selección Premium',
+        menuTitle: 'La Carta Denver',
+        menuSubtitle: 'Sabores Auténticos',
         menuData: {
             categories: [
-                { id: 'coffee', label: 'Café & Dulces' },
-                { id: 'brunch', label: 'Tostas & Brunch' },
-                { id: 'tapas', label: 'Tapas & Tablas' },
-                { id: 'drinks', label: 'Cervezas & Vinos' },
+                { id: 'tostas', label: 'Tostas' },
+                { id: 'bolleria', label: 'Bollería' },
+                { id: 'empanadas', label: 'Empanadas' },
+                { id: 'arepas', label: 'Arepas' },
+                { id: 'burgers', label: 'Especiales' },
+                { id: 'tapas', label: 'Tapas' },
             ],
             items: {
-                coffee: [
+                tostas: [
                     {
-                        name: 'Velvet Sage Latte',
-                        price: '4.50€',
-                        desc: 'Café de origen, miel de salvia y leche de avena.',
-                        image: 'https://images.unsplash.com/photo-1572286258217-40142c1c6a70?q=80&w=800',
+                        name: 'Mediterránea',
+                        price: '2.20€',
+                        desc: 'Tomate, aceite y sal sobre pan rústico.',
+                        image: 'https://img-global.cpcdn.com/recipes/recipes_37266_v1393350191_receta_foto_00037266/640x640sq80/photo.webp',
                     },
                     {
-                        name: 'Espresso Doble',
-                        price: '2.50€',
-                        desc: 'Mezcla de la casa con notas de chocolate amargo.',
-                        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=800',
+                        name: 'Ibérica',
+                        price: '4.20€',
+                        desc: 'Jamón ibérico de bellota y tomate natural.',
+                        image: 'https://josejara.es/wp-content/uploads/2021/11/desayunos-con-jamon-iberico-768x477.jpg',
                     },
                 ],
-                brunch: [
+                bolleria: [
                     {
-                        name: 'Sourdough Avocado',
-                        price: '9.50€',
-                        desc: 'Pan de masa madre, aguacate, feta y semillas.',
-                        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=800',
+                        name: 'Croissant Mixto',
+                        price: '2.60€',
+                        desc: 'Jamón york y queso fundido.',
+                        image: 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?q=80&w=800',
+                    },
+                ],
+                empanadas: [
+                    {
+                        name: 'Pabellón XL',
+                        price: '8.00€',
+                        desc: 'La Cartelúa XL con carne, caraotas, queso y tajadas.',
+                        image: 'https://lh3.googleusercontent.com/p/AF1QipNdQWTSKtSwXQEwR8I4OttE0NrYX782Fvq93A16=s680-w680-h510-rw',
+                    },
+                ],
+                arepas: [
+                    {
+                        name: 'Reina Pepiada',
+                        price: '6.50€',
+                        desc: 'Pollo desmechado con aguacate y mayonesa.',
+                        image: 'https://cdn-ilddihb.nitrocdn.com/MgqZCGPEMHvMRLsisMUCAIMWvgGMxqaj/assets/images/optimized/rev-b56f8d8/www.goya.com/wp-content/uploads/2023/10/arepa-with-chicken-and-avocado-arepa-reina-pepiada-1-1196x560.jpg',
+                    },
+                ],
+                burgers: [
+                    {
+                        name: 'Plato Especial Denver',
+                        price: '12.50€',
+                        desc: 'Nuestra especialidad de la casa con el toque único Denver.',
+                        image: 'https://lh3.googleusercontent.com/p/AF1QipNepAIZho-dhrAZGaZnYhm2rdJ-3Gm8d21QZz-M=s680-w680-h510-rw',
                     },
                 ],
                 tapas: [
                     {
-                        name: 'Tabla de Quesos',
-                        price: '16.00€',
-                        desc: 'Selección de quesos locales con membrillo.',
-                        image: 'https://images.unsplash.com/photo-1631379544355-82086381016a?q=80&w=800',
-                    },
-                ],
-                drinks: [
-                    {
-                        name: 'IPA Artesana',
-                        price: '4.80€',
-                        desc: 'Cerveza local con toques cítricos.',
-                        image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?q=80&w=800',
+                        name: 'Tequeños',
+                        price: '5.90€',
+                        desc: 'Palitos de queso crujientes con salsa (5 uds).',
+                        image: 'https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxW4eXcaOVFrja6f4wxiNO4mGkhOlKzjG0vVfxItJqW1Bm90f2j67CG4GbLNIkwq-YcODSMoTX7pMJBBwNB_nUUYFsctceepLJjY9DmO3mhGiXBLknPT4RyV3p4dAWrmK8ucZyO=s680-w680-h510-rw',
                     },
                 ],
             },
         },
-        deliveryTitle: 'Sabores Urbanos,<br/>en tu Puerta.',
+        deliveryTitle: 'Sabores Denver,<br/>en tu Puerta.',
         deliveryDesc:
-            'Desde nuestros cafés de especialidad hasta nuestras tablas de tapas, llevamos la experiencia Urban Brew a donde estés.',
+            'Disfruta de nuestras arepas y empanadas sin salir de casa.',
         deliveryPlatformsText: 'Haz tu pedido en tu plataforma favorita:',
         deliveryLinks: [
-            {
-                name: 'Uber Eats',
-                url: 'https://www.ubereats.com/store/tu-cafe',
-                logo: '/src/assets/uber_eats.png',
-            },
-            {
-                name: 'Glovo',
-                url: 'https://glovoapp.com/es/es/tu-bar',
-                logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Glovo_logo.svg/1200px-Glovo_logo.svg.png',
-            },
-            {
-                name: 'Just Eat',
-                url: 'https://www.just-eat.es/restaurantes-tu-local',
-                logo: '/src/assets/just_eat.png',
-            },
+            { name: 'Uber Eats', url: '#', logo: '/src/assets/uber_eats.png' },
+            { name: 'Glovo', url: '#', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Glovo_logo.svg/1200px-Glovo_logo.svg.png' },
+            { name: 'Just Eat', url: '#', logo: '/src/assets/just_eat.png' },
         ],
-        reviewsTitle:
-            "Lo que dicen de <span class='text-brass italic'>Nosotros</span>",
-        reviewsSubtitle: 'Experiencias Urbanas',
+        reviewsTitle: "Lo que dicen de <span class='text-brass italic'>Nosotros</span>",
+        reviewsSubtitle: 'Experiencias Reales',
         reviewsData: [
-            {
-                name: 'Carla Méndez',
-                rating: 5,
-                comment:
-                    'El mejor Velvet Latte de la ciudad. El ambiente industrial es perfecto para trabajar o relajarse.',
-                date: 'Hace 2 días',
-            },
-            {
-                name: 'Marcos Silva',
-                rating: 4,
-                comment:
-                    'Cerveza artesana de gran nivel y las tablas de quesos son espectaculares. Volveré seguro.',
-                date: 'Hace 1 semana',
-            },
-            {
-                name: 'Lucía Ferreiro',
-                rating: 5,
-                comment:
-                    'Un rincón único. La atención es impecable y el brunch de aguacate es obligatorio.',
-                date: 'Hace 1 mes',
-            },
+            { name: 'Adriana AD', rating: 5, comment: 'Espectacular! Mezcla entre comida tradicional y de vanguardia.', date: 'Hace 1 año' },
+            { name: 'Luigi Citro', rating: 5, comment: 'Servicio serio y profesional con calor familiar.', date: 'Hace 2 meses' },
+            { name: 'David Alfaro', rating: 5, comment: 'Excelente sitio de comida Venezolana y tapas locales.', date: 'Hace 4 meses' },
         ],
         reviewsSeeMore: 'Ver más reseñas en Google',
-        contactTitle:
-            "Ponte en <span class='text-brass italic'>Contacto</span>",
+        contactTitle: "Ponte en <span class='text-brass italic'>Contacto</span>",
         contactSubtitle: 'Habla con nosotros',
         contactInfoTitle: 'Ubicación',
         contactFormName: 'Nombre',
@@ -117,12 +103,12 @@ export const languages = {
         contactFormMessage: '¿En qué podemos ayudarte?',
         contactFormBtn: 'Enviar Mensaje',
         contactFollowUs: 'Síguenos',
-        address: 'Calle Industrial 123, A Coruña',
-        phone: '+34 981 000 000',
+        address: 'C. José Amor López, 4, 15007 A Coruña',
+        phone: '+34 672 937 694',
         scheduleTitle: 'Horarios',
-        scheduleWeek: 'Lunes - Jueves: 08:00 - 23:00',
-        scheduleWeekend: 'Viernes - Domingo: 09:00 - 01:00',
-        footerTagline: 'Café de especialidad y cultura urbana.',
+        scheduleWeek: 'Lunes - Viernes: 08:00 - 22:30',
+        scheduleWeekend: 'Sábados: 09:00 - 16:00',
+        footerTagline: 'Esencia venezolana y producto gallego.',
         footerReserved: 'Todos los derechos reservados.',
         footerLegals: 'Aviso Legal',
         footerPrivacy: 'Privacidad',
@@ -135,103 +121,95 @@ export const languages = {
         reviews: 'Opinións',
         contact: 'Contacto',
         heroTitle:
-            "Mañás <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Refinadas</span>,<br/> Noites <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Sen Límites</span>.",
+            "Sabor que <span class='text-brass italic [-webkit-text-stroke:1px_black]'>conecta</span>.<br/> Esencia <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Denver</span>.",
         heroDesc:
-            'Café de especialidade, cervexas artesás e un ambiente industrial único no corazón da cidade.',
+            'Auténtica esencia venezolana co mellor produto galego. Arepas, empanadas e café con alma no corazón da Coruña.',
         heroBtn: 'Explorar Menú',
-        menuTitle: 'A Carta Urbana',
-        menuSubtitle: 'Selección Premium',
+        menuTitle: 'A Carta Denver',
+        menuSubtitle: 'Sabores Auténticos',
         menuData: {
             categories: [
-                { id: 'coffee', label: 'Café & Doces' },
-                { id: 'brunch', label: 'Tostas & Brunch' },
-                { id: 'tapas', label: 'Tapas & Táboas' },
-                { id: 'drinks', label: 'Cervexas & Viños' },
+                { id: 'tostas', label: 'Tostas' },
+                { id: 'bolleria', label: 'Doces' },
+                { id: 'empanadas', label: 'Empanadas' },
+                { id: 'arepas', label: 'Arepas' },
+                { id: 'burgers', label: 'Especiais' },
+                { id: 'tapas', label: 'Tapas' },
             ],
             items: {
-                coffee: [
+                tostas: [
                     {
-                        name: 'Velvet Sage Latte',
-                        price: '4.50€',
-                        desc: 'Café de orixe con mel de salvia e leite de avea.',
-                        image: 'https://images.unsplash.com/photo-1572286258217-40142c1c6a70?q=80&w=800',
+                        name: 'Mediterránea',
+                        price: '2.20€',
+                        desc: 'Tomate, aceite e sal sobre pan rústico.',
+                        image: 'https://img-global.cpcdn.com/recipes/recipes_37266_v1393350191_receta_foto_00037266/640x640sq80/photo.webp',
+                    },
+                    {
+                        name: 'Ibérica',
+                        price: '4.20€',
+                        desc: 'Xamón ibérico e tomate natural.',
+                        image: 'https://josejara.es/wp-content/uploads/2021/11/desayunos-con-jamon-iberico-768x477.jpg',
                     },
                 ],
-                brunch: [
+                bolleria: [
                     {
-                        name: 'Sourdough Avocado',
-                        price: '9.50€',
-                        desc: 'Pan de masa nai, aguacate, feta e sementes.',
-                        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=800',
+                        name: 'Croissant Mixto',
+                        price: '2.60€',
+                        desc: 'Xamón york e queixo fundido.',
+                        image: 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?q=80&w=800',
+                    },
+                ],
+                empanadas: [
+                    {
+                        name: 'Pabellón XL',
+                        price: '8.00€',
+                        desc: 'A Cartelúa XL con carne, caraotas, queixo e talladas.',
+                        image: 'https://lh3.googleusercontent.com/p/AF1QipNdQWTSKtSwXQEwR8I4OttE0NrYX782Fvq93A16=s680-w680-h510-rw',
+                    },
+                ],
+                arepas: [
+                    {
+                        name: 'Reina Pepiada',
+                        price: '6.50€',
+                        desc: 'Pollo desfiado con aguacate e maionesa.',
+                        image: 'https://cdn-ilddihb.nitrocdn.com/MgqZCGPEMHvMRLsisMUCAIMWvgGMxqaj/assets/images/optimized/rev-b56f8d8/www.goya.com/wp-content/uploads/2023/10/arepa-with-chicken-and-avocado-arepa-reina-pepiada-1-1196x560.jpg',
+                    },
+                ],
+                burgers: [
+                    {
+                        name: 'Prato Especial Denver',
+                        price: '12.50€',
+                        desc: 'A nosa especialidade da casa co toque único Denver.',
+                        image: 'https://lh3.googleusercontent.com/p/AF1QipNepAIZho-dhrAZGaZnYhm2rdJ-3Gm8d21QZz-M=s680-w680-h510-rw',
                     },
                 ],
                 tapas: [
                     {
-                        name: 'Táboa de Queixos',
-                        price: '16.00€',
-                        desc: 'Selección de queixos do país con marmelo.',
-                        image: 'https://images.unsplash.com/photo-1631379544355-82086381016a?q=80&w=800',
-                    },
-                ],
-                drinks: [
-                    {
-                        name: 'IPA Artesá',
-                        price: '4.80€',
-                        desc: 'Cervexa local con toques cítricos.',
-                        image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?q=80&w=800',
+                        name: 'Tequeños',
+                        price: '5.90€',
+                        desc: 'Paíños de queixo crocantes con salsa (5 uds).',
+                        image: 'https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxW4eXcaOVFrja6f4wxiNO4mGkhOlKzjG0vVfxItJqW1Bm90f2j67CG4GbLNIkwq-YcODSMoTX7pMJBBwNB_nUUYFsctceepLJjY9DmO3mhGiXBLknPT4RyV3p4dAWrmK8ucZyO=s680-w680-h510-rw',
                     },
                 ],
             },
         },
-        deliveryTitle: 'Sabores Urbanos,<br/>na túa Porta.',
-        deliveryDesc:
-            'Dende os nosos cafés de especialidade ata as nosas táboas de tapas, levamos a experiencia Urban Brew a onde esteas.',
+        deliveryTitle: 'Sabores Denver,<br/>na túa Porta.',
+        deliveryDesc: 'Goza das nosas arepas e empanadas sen saír de casa.',
         deliveryPlatformsText: 'Fai o teu pedido na túa plataforma favorita:',
         deliveryLinks: [
-            {
-                name: 'Uber Eats',
-                url: 'https://www.ubereats.com/store/tu-cafe',
-                logo: '/src/assets/uber_eats.png',
-            },
-            {
-                name: 'Glovo',
-                url: 'https://glovoapp.com/es/es/tu-bar',
-                logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Glovo_logo.svg/1200px-Glovo_logo.svg.png',
-            },
-            {
-                name: 'Just Eat',
-                url: 'https://www.just-eat.es/restaurantes-tu-local',
-                logo: '/src/assets/just_eat.png',
-            },
+            { name: 'Uber Eats', url: '#', logo: '/src/assets/uber_eats.png' },
+            { name: 'Glovo', url: '#', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Glovo_logo.svg/1200px-Glovo_logo.svg.png' },
+            { name: 'Just Eat', url: '#', logo: '/src/assets/just_eat.png' },
         ],
         reviewsTitle: "O que din de <span class='text-brass italic'>Nós</span>",
-        reviewsSubtitle: 'Experiencias Urbanas',
+        reviewsSubtitle: 'Experiencias Reais',
         reviewsData: [
-            {
-                name: 'Carla Méndez',
-                rating: 5,
-                comment:
-                    'O mellor Velvet Latte da cidade. O ambiente industrial é perfecto para traballar ou relaxarse.',
-                date: 'Hai 2 días',
-            },
-            {
-                name: 'Marcos Silva',
-                rating: 4,
-                comment:
-                    'Cervexa artesá de gran nivel e as táboas de queixos son espectaculares. Volverei seguro.',
-                date: 'Hai 1 semana',
-            },
-            {
-                name: 'Lucía Ferreiro',
-                rating: 5,
-                comment:
-                    'Un rincón único. A atención é impecable e o brunch de aguacate é obrigatorio.',
-                date: 'Hai 1 mes',
-            },
+            { name: 'Adriana AD', rating: 5, comment: 'Espectacular! Mestura entre comida tradicional e de vangarda.', date: 'Hai 1 ano' },
+            { name: 'Luigi Citro', rating: 5, comment: 'Servizo serio e profesional con calor familiar.', date: 'Hai 2 meses' },
+            { name: 'David Alfaro', rating: 5, comment: 'Excelente sitio de comida Venezolana e tapas locais.', date: 'Hai 4 meses' },
         ],
         reviewsSeeMore: 'Ver máis opinións en Google',
-        contactTitle:
-            "Ponte en <span class='text-brass italic'>Contacto</span>",
+        contactTitle: "Ponte en <span class='text-brass italic'>Contacto</span>",
         contactSubtitle: 'Fala con nós',
         contactInfoTitle: 'Ubicación',
         contactFormName: 'Nome',
@@ -239,12 +217,12 @@ export const languages = {
         contactFormMessage: 'En que podemos axudarte?',
         contactFormBtn: 'Enviar Mensaxe',
         contactFollowUs: 'Síguenos',
-        address: 'Rúa Industrial 123, A Coruña',
-        phone: '+34 981 000 000',
+        address: 'C. José Amor López, 4, 15007 A Coruña',
+        phone: '+34 672 937 694',
         scheduleTitle: 'Horarios',
-        scheduleWeek: 'Luns - Xoves: 08:00 - 23:00',
-        scheduleWeekend: 'Venres - Domingo: 09:00 - 01:00',
-        footerTagline: 'Café de especialidade e cultura urbana.',
+        scheduleWeek: 'Luns - Venres: 08:00 - 22:30',
+        scheduleWeekend: 'Sábados: 09:00 - 16:00',
+        footerTagline: 'Esencia venezolana e produto galego.',
         footerReserved: 'Todos os dereitos reservados.',
         footerLegals: 'Aviso Legal',
         footerPrivacy: 'Privacidade',
@@ -257,100 +235,92 @@ export const languages = {
         reviews: 'Reviews',
         contact: 'Contact',
         heroTitle:
-            "Mornings <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Refined</span>,<br/> Nights <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Unbound</span>.",
+            "Flavor that <span class='text-brass italic [-webkit-text-stroke:1px_black]'>connects</span>.<br/> Denver <span class='text-brass italic [-webkit-text-stroke:1px_black]'>Essence</span>.",
         heroDesc:
-            'Specialty coffee, craft beers, and a unique industrial vibe in the heart of the city.',
+            'Authentic Venezuelan essence with the best Galician product. Arepas, empanadas and coffee with soul in the heart of Coruña.',
         heroBtn: 'Explore Menu',
-        menuTitle: 'The Urban Menu',
-        menuSubtitle: 'Premium Selection',
+        menuTitle: 'Denver Menu',
+        menuSubtitle: 'Authentic Flavors',
         menuData: {
             categories: [
-                { id: 'coffee', label: 'Coffee & Sweets' },
-                { id: 'brunch', label: 'Toasts & Brunch' },
-                { id: 'tapas', label: 'Tapas & Boards' },
-                { id: 'drinks', label: 'Beers & Wines' },
+                { id: 'tostas', label: 'Toasts' },
+                { id: 'bolleria', label: 'Pastries' },
+                { id: 'empanadas', label: 'Empanadas' },
+                { id: 'arepas', label: 'Arepas' },
+                { id: 'burgers', label: 'Specials' },
+                { id: 'tapas', label: 'Tapas' },
             ],
             items: {
-                coffee: [
+                tostas: [
                     {
-                        name: 'Velvet Sage Latte',
-                        price: '4.50€',
-                        desc: 'Origin coffee, sage honey and oat milk.',
-                        image: 'https://images.unsplash.com/photo-1572286258217-40142c1c6a70?q=80&w=800',
+                        name: 'Mediterranean',
+                        price: '2.20€',
+                        desc: 'Tomato, oil and salt on rustic bread.',
+                        image: 'https://img-global.cpcdn.com/recipes/recipes_37266_v1393350191_receta_foto_00037266/640x640sq80/photo.webp',
+                    },
+                    {
+                        name: 'Iberian',
+                        price: '4.20€',
+                        desc: 'Iberian ham and natural tomato.',
+                        image: 'https://josejara.es/wp-content/uploads/2021/11/desayunos-con-jamon-iberico-768x477.jpg',
                     },
                 ],
-                brunch: [
+                bolleria: [
                     {
-                        name: 'Sourdough Avocado',
-                        price: '9.50€',
-                        desc: 'Sourdough bread, avocado, feta and seeds.',
-                        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=800',
+                        name: 'Ham & Cheese Croissant',
+                        price: '2.60€',
+                        desc: 'Ham and melted cheese.',
+                        image: 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?q=80&w=800',
+                    },
+                ],
+                empanadas: [
+                    {
+                        name: 'Pabellón XL',
+                        price: '8.00€',
+                        desc: 'The full "La Cartelúa XL" with beef, beans and cheese.',
+                        image: 'https://lh3.googleusercontent.com/p/AF1QipNdQWTSKtSwXQEwR8I4OttE0NrYX782Fvq93A16=s680-w680-h510-rw',
+                    },
+                ],
+                arepas: [
+                    {
+                        name: 'Reina Pepiada',
+                        price: '6.50€',
+                        desc: 'Shredded chicken with avocado and mayo.',
+                        image: 'https://cdn-ilddihb.nitrocdn.com/MgqZCGPEMHvMRLsisMUCAIMWvgGMxqaj/assets/images/optimized/rev-b56f8d8/www.goya.com/wp-content/uploads/2023/10/arepa-with-chicken-and-avocado-arepa-reina-pepiada-1-1196x560.jpg',
+                    },
+                ],
+                burgers: [
+                    {
+                        name: 'Denver Special Dish',
+                        price: '12.50€',
+                        desc: 'Our house specialty with the unique Denver touch.',
+                        image: 'https://lh3.googleusercontent.com/p/AF1QipNepAIZho-dhrAZGaZnYhm2rdJ-3Gm8d21QZz-M=s680-w680-h510-rw',
                     },
                 ],
                 tapas: [
                     {
-                        name: 'Cheese Board',
-                        price: '16.00€',
-                        desc: 'Local cheese selection with quince paste.',
-                        image: 'https://images.unsplash.com/photo-1631379544355-82086381016a?q=80&w=800',
-                    },
-                ],
-                drinks: [
-                    {
-                        name: 'Craft IPA',
-                        price: '4.80€',
-                        desc: 'Local brew with citrus notes.',
-                        image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?q=80&w=800',
+                        name: 'Tequeños',
+                        price: '5.90€',
+                        desc: 'Crispy cheese sticks with dip (5 units).',
+                        image: 'https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxW4eXcaOVFrja6f4wxiNO4mGkhOlKzjG0vVfxItJqW1Bm90f2j67CG4GbLNIkwq-YcODSMoTX7pMJBBwNB_nUUYFsctceepLJjY9DmO3mhGiXBLknPT4RyV3p4dAWrmK8ucZyO=s680-w680-h510-rw',
                     },
                 ],
             },
         },
-        deliveryTitle: 'Urban Flavors,<br/>At Your Doorstep.',
-        deliveryDesc:
-            'From our specialty roasts to our signature tapas boards, we deliver the Urban Brew experience wherever you are.',
+        deliveryTitle: 'Denver Flavors,<br/>At Your Door.',
+        deliveryDesc: 'Enjoy our arepas and empanadas without leaving home.',
         deliveryPlatformsText: 'Place your order on your favorite platform:',
         deliveryLinks: [
-            {
-                name: 'Uber Eats',
-                url: 'https://www.ubereats.com/store/tu-cafe',
-                logo: '/src/assets/uber_eats.png',
-            },
-            {
-                name: 'Glovo',
-                url: 'https://glovoapp.com/es/es/tu-bar',
-                logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Glovo_logo.svg/1200px-Glovo_logo.svg.png',
-            },
-            {
-                name: 'Just Eat',
-                url: 'https://www.just-eat.es/restaurantes-tu-local',
-                logo: '/src/assets/just_eat.png',
-            },
+            { name: 'Uber Eats', url: '#', logo: '/src/assets/uber_eats.png' },
+            { name: 'Glovo', url: '#', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Glovo_logo.svg/1200px-Glovo_logo.svg.png' },
+            { name: 'Just Eat', url: '#', logo: '/src/assets/just_eat.png' },
         ],
-        reviewsTitle:
-            "What They Say <span class='text-brass italic'>About Us</span>",
-        reviewsSubtitle: 'Urban Experiences',
+        reviewsTitle: "What They Say <span class='text-brass italic'>About Us</span>",
+        reviewsSubtitle: 'Real Experiences',
         reviewsData: [
-            {
-                name: 'Carla Méndez',
-                rating: 5,
-                comment:
-                    'The best Velvet Latte in town. The industrial vibe is perfect for working or chilling.',
-                date: '2 days ago',
-            },
-            {
-                name: 'Marcos Silva',
-                rating: 4,
-                comment:
-                    "Top-tier craft beer and the cheese boards are spectacular. I'll definitely be back.",
-                date: '1 week ago',
-            },
-            {
-                name: 'Lucía Ferreiro',
-                rating: 5,
-                comment:
-                    'A unique spot. The service is impeccable and the avocado brunch is a must.',
-                date: '1 month ago',
-            },
+            { name: 'Adriana AD', rating: 5, comment: 'Fantastic! A mix between traditional and avant-garde food.', date: '1 year ago' },
+            { name: 'Luigi Citro', rating: 5, comment: 'Professional service with a warm family atmosphere.', date: '2 months ago' },
+            { name: 'David Alfaro', rating: 5, comment: 'Excellent spot for Venezuelan food and local tapas.', date: '4 months ago' },
         ],
         reviewsSeeMore: 'See more reviews on Google',
         contactTitle: "Get in <span class='text-brass italic'>Touch</span>",
@@ -361,12 +331,12 @@ export const languages = {
         contactFormMessage: 'How can we help you?',
         contactFormBtn: 'Send Message',
         contactFollowUs: 'Follow Us',
-        address: 'Industrial Street 123, A Coruña',
-        phone: '+34 981 000 000',
+        address: '4 José Amor López St., 15007 A Coruña',
+        phone: '+34 672 937 694',
         scheduleTitle: 'Opening Hours',
-        scheduleWeek: 'Monday - Thursday: 08:00 - 23:00',
-        scheduleWeekend: 'Friday - Sunday: 09:00 - 01:00',
-        footerTagline: 'Specialty coffee and urban culture.',
+        scheduleWeek: 'Monday - Friday: 08:00 - 22:30',
+        scheduleWeekend: 'Saturdays: 09:00 - 16:00',
+        footerTagline: 'Venezuelan essence and Galician product.',
         footerReserved: 'All rights reserved.',
         footerLegals: 'Legal Notice',
         footerPrivacy: 'Privacy Policy',
