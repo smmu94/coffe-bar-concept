@@ -1,46 +1,56 @@
-# Astro Starter Kit: Basics
+# ☕ Urban Brew | Specialty Coffee Bar Concept
 
-```sh
-npm create astro@latest -- --template basics
-```
+![Urban Brew Banner](./src/assets/home.png)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+> **Urban Brew** is a high-performance, industrial-themed web platform designed for specialty coffee shops. Built with **Astro** and **Tailwind CSS**, it focuses on speed, minimalist elegance, and a seamless user experience.
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
+## ✨ Key Features
+
+* **Multi-language Architecture**: Native support for English, Spanish, and Galician with intelligent section persistence.
+* **Industrial Aesthetics**: A carefully crafted UI based on a palette of `charcoal`, `brass`, and `warm-cream`.
+* **Zero-Flicker Transitions**: Custom JavaScript logic to ensure language switching is instant and doesn't reset scroll position.
+* **Extreme Performance**: Near-perfect Lighthouse scores thanks to Astro’s "Island Architecture."
+* **Responsive Experience**: Fully optimized for mobile, tablet, and desktop viewports.
+* **Integrated Components**:
+    * Dynamic Menu showcase.
+    * Custom-styled Google Maps integration.
+    * Social proof/Reviews section.
+    * Industrial-styled contact forms.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Framework**: [Astro](https://astro.build/) (v5.0+)
+* **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+* **Icons**: [Google Material Symbols](https://fonts.google.com/icons)
+* **Formatting**: Prettier with `prettier-plugin-tailwindcss`
+* **Deployment**: Optimized for Netlify
+
+---
+
+## 📂 Project Structure
 
 ```text
 /
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+├── public/          # Static assets (fonts, icons)
+├── src/
+│   ├── assets/      # Optimized images
+│   ├── components/  # Reusable UI modules (Navbar, Footer, Section)
+│   ├── layouts/     # Base HTML templates
+│   ├── pages/       # File-based routing with [lang] support
+│   ├── styles/      # Global CSS and Tailwind 
+│   └── utils/       # Translation dictionaries and helper logic
+├── astro.config.mjs # Framework configuration
+└── tsconfig.json    # TypeScript rules
 ```
+---
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## ✒️ Author
 
-## 🧞 Commands
+**Stephanie Morales**
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+* **GitHub**: [@smmu94](https://github.com/smmu94)
+* **Project Concept**: Industrial Specialty Coffee Bar

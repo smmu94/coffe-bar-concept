@@ -1,0 +1,44 @@
+---
+import Footer from '../../components/layout/Footer.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Contact from '../../components/sections/Contact.astro';
+import Delivery from '../../components/sections/Delivery.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Menu from '../../components/sections/Menu.astro';
+import Reviews from '../../components/sections/Reviews.astro';
+import Layout from '../../layouts/Layout.astro';
+import { languages, type LanguageKey } from '../../utils/translations';
+
+export function getStaticPaths() {
+    return [
+        { params: { lang: 'es' } },
+        { params: { lang: 'gl' } },
+        { params: { lang: 'en' } },
+    ];
+}
+
+const { lang } = Astro.params as { lang: LanguageKey };
+const t = languages[lang];
+---
+
+<Layout lang={lang}>
+    <Navbar lang={lang} />
+    <main>
+        <Hero title={t.heroTitle} desc={t.heroDesc} btnText={t.heroBtn} />
+        <Menu title={t.menuTitle} subtitle={t.menuSubtitle} menu={t.menuData} />
+        <Delivery
+            title={t.deliveryTitle}
+            desc={t.deliveryDesc}
+            platformsText={t.deliveryPlatformsText}
+            links={t.deliveryLinks}
+        />
+        <Reviews
+            title={t.reviewsTitle}
+            subtitle={t.reviewsSubtitle}
+            reviews={t.reviewsData}
+            reviewsSeeMore={t.reviewsSeeMore}
+        />
+        <Contact t={t} mapLocation="Calle Real 1, A Coruña, España" />
+        <Footer lang={lang} />
+    </main>
+</Layout>

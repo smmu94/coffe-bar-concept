@@ -1,0 +1,205 @@
+---
+import { languages, type LanguageKey } from '../../utils/translations';
+
+interface Props {
+    lang: LanguageKey;
+}
+
+const { lang } = Astro.props;
+const t = languages[lang];
+
+const navItems = [
+    { href: '#top', key: 'home' },
+    { href: '#menu', key: 'menu' },
+    { href: '#delivery', key: 'delivery' },
+    { href: '#reviews', key: 'reviews' },
+    { href: '#contact', key: 'contact' },
+] as const;
+---
+
+<header
+    class="fixed top-0 left-0 w-full z-100 bg-charcoal/95 backdrop-blur-md border-b border-wood-brown/20"
+>
+    <div
+        class="flex items-center justify-between px-6 lg:px-40 py-4 max-w-480 mx-auto"
+    >
+        <a href={`/${lang}/#top`} class="flex items-center gap-3 text-brass">
+            <span class="material-symbols-outlined text-2xl md:text-3xl"
+                >local_bar</span
+            >
+            <h2
+                class="text-lg md:text-xl font-bold font-serif text-warm-cream uppercase tracking-tighter text-nowrap"
+            >
+                URBAN BREW
+            </h2>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-9">
+            {
+                navItems.map((item) => (
+                    <a
+                        href={item.href}
+                        class="nav-link text-[10px] font-black uppercase tracking-[0.2em] text-warm-cream/50 hover:text-brass transition-all duration-300"
+                    >
+                        {t[item.key as keyof typeof t]}
+                    </a>
+                ))
+            }
+
+            <div class="relative group ml-4">
+                <button
+                    id="lang-btn"
+                    class="flex min-w-20 items-center justify-between border border-brass/40 h-10 px-4 text-brass text-[10px] font-black uppercase"
+                >
+                    <span>{lang.toUpperCase()}</span>
+                    <span class="material-symbols-outlined text-sm"
+                        >expand_more</span
+                    >
+                </button>
+                <div
+                    id="lang-dropdown"
+                    class="absolute right-0 top-full mt-1 w-full bg-charcoal border border-wood-brown/10 opacity-0 invisible translate-y-2 transition-all z-50"
+                >
+                    <a
+                        href="javascript:void(0)"
+                        onclick="changeLang('es')"
+                        class="block px-4 py-3 text-[10px] hover:bg-brass hover:text-charcoal text-warm-cream uppercase font-bold"
+                        >Español</a
+                    >
+                    <a
+                        href="javascript:void(0)"
+                        onclick="changeLang('gl')"
+                        class="block px-4 py-3 text-[10px] hover:bg-brass hover:text-charcoal text-warm-cream uppercase font-bold"
+                        >Galego</a
+                    >
+                    <a
+                        href="javascript:void(0)"
+                        onclick="changeLang('en')"
+                        class="block px-4 py-3 text-[10px] hover:bg-brass hover:text-charcoal text-warm-cream uppercase font-bold"
+                        >English</a
+                    >
+                </div>
+            </div>
+        </nav>
+
+        <button id="menu-btn" class="lg:hidden flex flex-col gap-1.5 p-2">
+            <div
+                class="w-5 h-0.5 bg-brass transition-all duration-300"
+                id="line1"
+            >
+            </div>
+            <div
+                class="w-4 h-0.5 bg-brass ml-auto transition-all duration-300"
+                id="line2"
+            >
+            </div>
+            <div
+                class="w-5 h-0.5 bg-brass transition-all duration-300"
+                id="line3"
+            >
+            </div>
+        </button>
+    </div>
+
+    <div
+        id="mobile-menu"
+        class="absolute top-full left-0 w-full bg-charcoal border-b border-wood-brown/10 opacity-0 invisible -translate-y-4 transition-all duration-300 lg:hidden shadow-2xl"
+    >
+        <nav class="flex flex-col p-8 gap-6">
+            {
+                navItems.map((item) => (
+                    <a
+                        href={item.href}
+                        class="mobile-link text-sm font-bold uppercase tracking-widest text-warm-cream/80 border-b border-wood-brown/5 pb-2"
+                    >
+                        {t[item.key as keyof typeof t]}
+                    </a>
+                ))
+            }
+
+            <div class="flex gap-4 pt-4">
+                <button
+                    onclick="changeLang('es')"
+                    class={`text-[10px] font-black px-3 py-2 border ${lang === 'es' ? 'border-brass text-brass' : 'border-brass/20 text-warm-cream/40'}`}
+                    >ES</button
+                >
+                <button
+                    onclick="changeLang('gl')"
+                    class={`text-[10px] font-black px-3 py-2 border ${lang === 'gl' ? 'border-brass text-brass' : 'border-brass/20 text-warm-cream/40'}`}
+                    >GL</button
+                >
+                <button
+                    onclick="changeLang('en')"
+                    class={`text-[10px] font-black px-3 py-2 border ${lang === 'en' ? 'border-brass text-brass' : 'border-brass/20 text-warm-cream/40'}`}
+                    >EN</button
+                >
+            </div>
+        </nav>
+    </div>
+</header>
+
+<script is:inline>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const langBtn = document.getElementById('lang-btn');
+    const langDropdown = document.getElementById('lang-dropdown');
+    const lines = [
+        document.getElementById('line1'),
+        document.getElementById('line2'),
+        document.getElementById('line3'),
+    ];
+
+    function changeLang(newLang) {
+        const currentHash = window.location.hash;
+        document.documentElement.classList.add('no-smooth');
+        sessionStorage.setItem('langChanging', 'true');
+        window.location.href = `/${newLang}/${currentHash}`;
+    }
+    menuBtn?.addEventListener('click', () => {
+        mobileMenu?.classList.toggle('opacity-0');
+        mobileMenu?.classList.toggle('invisible');
+        mobileMenu?.classList.toggle('-translate-y-4');
+        mobileMenu?.classList.toggle('translate-y-0');
+        lines[0]?.classList.toggle('rotate-45');
+        lines[0]?.classList.toggle('translate-y-2');
+        lines[1]?.classList.toggle('opacity-0');
+        lines[2]?.classList.toggle('-rotate-45');
+        lines[2]?.classList.toggle('-translate-y-2');
+    });
+
+    langBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        langDropdown?.classList.toggle('opacity-0');
+        langDropdown?.classList.toggle('invisible');
+        langDropdown?.classList.toggle('translate-y-2');
+    });
+
+    window.addEventListener('click', () => {
+        langDropdown?.classList.add('opacity-0', 'invisible', 'translate-y-2');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+            mobileMenu?.classList.add(
+                'opacity-0',
+                'invisible',
+                '-translate-y-4'
+            );
+        });
+    });
+</script>
+
+<style>
+    .rotate-45 {
+        transform: rotate(45deg) scaleX(1.1);
+    }
+    .-rotate-45 {
+        transform: rotate(-45deg) scaleX(1.1);
+    }
+    .translate-y-2 {
+        transform: translateY(8px);
+    }
+    .-translate-y-2 {
+        transform: translateY(-8px);
+    }
+</style>

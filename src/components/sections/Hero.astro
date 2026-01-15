@@ -1,0 +1,94 @@
+---
+interface Props {
+    title: string;
+    desc: string;
+    btnText: string;
+}
+
+const { title, desc, btnText } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<section
+    id="top"
+    class="relative pt-20 min-h-screen flex items-center justify-center overflow-hidden bg-charcoal"
+>
+    <div class="absolute inset-0 z-0">
+        <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop"
+            alt="Urban Brew Interior"
+            class="w-full h-full object-cover opacity-70"
+        />
+        <div
+            class="absolute inset-0 bg-linear-to-b from-charcoal/40 via-charcoal/40 to-warm-cream/50"
+        >
+        </div>
+    </div>
+
+    <div class="relative z-10 text-center px-6 max-w-5xl">
+        <span
+            class="text-brass font-black text-xs uppercase tracking-[0.6em] mb-6 block animate-fade-in opacity-0"
+        >
+            Est. {currentYear} • Urban Brew & Bar
+        </span>
+
+        <h1
+            class="text-5xl md:text-8xl font-serif font-bold text-warm-cream leading-[1.1] tracking-tight mb-8 animate-fade-in-up opacity-0"
+            style="animation-delay: 0.3s"
+            set:html={title}
+        />
+
+        <p
+            class="text-warm-cream/70 font-medium text-base md:text-xl max-w-2xl mx-auto tracking-wide mb-12 animate-fade-in-up opacity-0"
+            style="animation-delay: 0.6s"
+        >
+            {desc}
+        </p>
+
+        <div class="animate-fade-in-up opacity-0" style="animation-delay: 0.9s">
+            <a
+                href="#menu"
+                class="group relative inline-block px-12 py-5 bg-warm-cream overflow-hidden transition-all duration-500"
+            >
+                <div
+                    class="absolute inset-0 bg-brass -translate-x-full group-hover:translate-x-0 transition-transform duration-500"
+                >
+                </div>
+
+                <span
+                    class="relative z-10 text-charcoal text-[10px] font-black uppercase tracking-[0.3em]"
+                >
+                    {btnText}
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <div
+        class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-40"
+    >
+        <div class="w-px h-16 bg-linear-to-b from-warm-cream to-transparent">
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in-up {
+        animation: fade-in-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .animate-fade-in {
+        animation: fade-in-up 0.8s ease-out forwards;
+    }
+</style>

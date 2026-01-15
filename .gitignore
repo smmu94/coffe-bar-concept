@@ -22,3 +22,18 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+# --- VS Code & Herramientas ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+# Ignora el historial local de VS Code y archivos temporales
+.history/
+*.log
+
+# --- Archivos de Sistema ---
+Thumbs.db
+.DS_Store
+
+# --- Otros ---
+.vercel
+.netlify

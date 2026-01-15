@@ -1,0 +1,146 @@
+---
+interface DeliveryLink {
+    name: string;
+    url: string;
+    logo: string;
+}
+
+interface Props {
+    title: string;
+    desc: string;
+    platformsText: string;
+    links: readonly DeliveryLink[];
+}
+
+const { title, desc, platformsText, links } = Astro.props;
+---
+
+<section
+    id="delivery"
+    class="px-6 lg:px-40 py-24 bg-warm-cream relative overflow-hidden min-h-screen flex items-center"
+>
+    <div
+        class="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style="background-image: radial-gradient(#9B2226 0.5px, transparent 0.5px); background-size: 20px 20px;"
+    >
+    </div>
+
+    <div
+        class="max-w-300 mx-auto flex flex-col lg:flex-row items-center gap-16 relative z-10"
+    >
+        <div class="flex-1 text-center lg:text-left">
+            <h2
+                class="text-brass text-xs font-black tracking-[0.4em] uppercase mb-6 flex items-center justify-center lg:justify-start gap-3"
+            >
+                <span class="w-8 h-px bg-brass"></span> Delivery
+            </h2>
+            <h3
+                class="text-4xl md:text-6xl font-serif font-bold text-charcoal leading-tight mb-8 italic"
+                set:html={title}
+            />
+            <p
+                class="text-charcoal/70 text-lg font-light mb-10 max-w-md mx-auto lg:mx-0 leading-relaxed italic"
+            >
+                {desc}
+            </p>
+
+            <div class="space-y-6">
+                <p
+                    class="text-[10px] font-black uppercase tracking-widest text-charcoal/40 italic"
+                >
+                    {platformsText}
+                </p>
+
+                <div
+                    class="flex flex-wrap justify-center lg:justify-start gap-4"
+                >
+                    {
+                        links.map((platform) => (
+                            <a
+                                href={platform.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="group flex items-center justify-center bg-charcoal text-brass-dark border border-brass-dark px-8 py-4 transition-all duration-300 hover:bg-brass-dark hover:text-charcoal shadow-lg"
+                            >
+                                <span>{platform.name}</span>
+                            </a>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 relative hidden md:block">
+            <div class="relative w-80 h-80 md:w-112.5 md:h-112.5 mx-auto">
+                <div
+                    class="absolute inset-0 border border-brass/40 rounded-full animate-spin-slow"
+                >
+                </div>
+                <div
+                    class="absolute inset-8 border border-brass/30 rounded-full animate-spin-slow-reverse"
+                >
+                </div>
+
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div
+                        class="bg-warm-cream p-16 rounded-full border border-brass/40 shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
+                    >
+                        <span
+                            class="material-symbols-outlined text-brass text-8xl font-extralight"
+                        >
+                            delivery_dining
+                        </span>
+                    </div>
+                </div>
+
+                <div
+                    class="absolute top-10 right-10 bg-brass text-warm-cream w-28 h-28 rounded-full flex items-center justify-center text-center p-2 shadow-2xl animate-bounce-slow"
+                >
+                    <p
+                        class="text-[11px] font-black uppercase tracking-tighter leading-none"
+                    >
+                        Fast & <br /> Fresh
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .animate-spin-slow {
+        animation: spin 30s linear infinite;
+    }
+    .animate-spin-slow-reverse {
+        animation: spin-reverse 40s linear infinite;
+    }
+    .animate-bounce-slow {
+        animation: bounce-slow 4s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    @keyframes spin-reverse {
+        from {
+            transform: rotate(360deg);
+        }
+        to {
+            transform: rotate(0deg);
+        }
+    }
+    @keyframes bounce-slow {
+        0%,
+        100% {
+            transform: translateY(0) rotate(12deg);
+        }
+        50% {
+            transform: translateY(-20px) rotate(12deg);
+        }
+    }
+</style>

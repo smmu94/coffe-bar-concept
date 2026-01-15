@@ -1,0 +1,119 @@
+---
+interface Props {
+    title: string;
+    subtitle: string;
+    menu: any;
+}
+
+const { title, subtitle, menu } = Astro.props;
+---
+
+<section
+    id="menu"
+    class="px-6 lg:px-40 py-20 relative min-h-screen bg-brass-dark/20"
+>
+    <div class="max-w-300 mx-auto">
+        <div class="text-center mb-16">
+            <h2
+                class="text-brass text-xs font-black tracking-[0.4em] uppercase mb-4"
+            >
+                {subtitle}
+            </h2>
+            <h3
+                class="text-4xl md:text-6xl font-serif font-bold text-warm-cream italic"
+                set:html={title}
+            />
+        </div>
+
+        <div
+            class="flex flex-wrap justify-center gap-3 mb-16 overflow-x-auto pb-4"
+        >
+            {
+                menu.categories.map((cat: any, index: number) => (
+                    <button
+                        data-category={cat.id}
+                        class:list={[
+                            'menu-tab-btn px-8 py-3 border text-[10px] font-black uppercase tracking-widest transition-all duration-300 shadow-sm',
+                            index === 0
+                                ? 'bg-brass text-charcoal border-brass'
+                                : 'bg-warm-cream/90 text-charcoal border-transparent hover:bg-brass hover:text-charcoal',
+                        ]}
+                    >
+                        {cat.label}
+                    </button>
+                ))
+            }
+        </div>
+
+        <div class="relative">
+            {
+                menu.categories.map((cat: any, index: number) => (
+                    <div
+                        id={`panel-${cat.id}`}
+                        class:list={[
+                            'menu-panel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-500',
+                            index === 0
+                                ? 'block opacity-100'
+                                : 'hidden opacity-0 translate-y-4',
+                        ]}
+                    >
+                        {menu.items[cat.id]?.map((item: any) => (
+                            <div class="group bg-charcoal/80 backdrop-blur-sm border border-brass/20 p-5 hover:border-brass transition-all duration-500 shadow-xl">
+                                <div class="relative h-64 overflow-hidden mb-6 border border-brass/10">
+                                    <img
+                                        src={item.image}
+                                        alt={item.name}
+                                        class="w-full h-full object-cover grayscale-30 group-hover:grayscale-0 group-hover:scale-110 transition-transform duration-700"
+                                    />
+                                    <div class="absolute top-4 right-4 bg-brass text-charcoal px-3 py-1 text-xs font-black">
+                                        {item.price}
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <h4 class="text-xl font-bold font-serif text-warm-cream group-hover:text-brass transition-colors">
+                                        {item.name}
+                                    </h4>
+                                </div>
+                                <p class="text-warm-cream/60 text-sm font-light leading-relaxed">
+                                    {item.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<script>
+    const buttons = document.querySelectorAll('.menu-tab-btn');
+    const panels = document.querySelectorAll('.menu-panel');
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-category');
+            buttons.forEach((b) => {
+                b.classList.remove('bg-brass', 'text-charcoal', 'border-brass');
+                b.classList.add(
+                    'bg-warm-cream/90',
+                    'text-charcoal',
+                    'border-transparent'
+                );
+            });
+            btn.classList.remove('bg-warm-cream/90', 'border-transparent');
+            btn.classList.add('bg-brass', 'border-brass');
+
+            panels.forEach((p) => {
+                p.classList.add('hidden', 'opacity-0', 'translate-y-4');
+                if (p.id === `panel-${target}`) {
+                    p.classList.remove('hidden');
+                    setTimeout(
+                        () => p.classList.remove('opacity-0', 'translate-y-4'),
+                        50
+                    );
+                }
+            });
+        });
+    });
+</script>
